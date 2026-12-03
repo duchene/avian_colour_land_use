@@ -6,7 +6,7 @@ mass, the PREDICTS study hierarchy, and phylogeny. Built on the PREDICTS biodive
 database merged with Cooney et al. (2022) colour data (colourfulness measured from
 multispectral photographs of museum specimens under an ultraviolet-sensitive visual
 model, LociUVS, and plate-scored sexual dichromatism), the Delhey et al. (2023) plumage
-colour classes, and AVONET morphological traits.
+colour classes, and AVONET morphological traits (Tobias et al. 2022).
 
 **Status: refitted.** The analytical dataset was rebuilt on 2026-08-11 after a filter
 bug was corrected and Temperate Open was dropped, and all ten models have since been
