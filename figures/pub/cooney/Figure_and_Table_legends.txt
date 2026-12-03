@@ -189,3 +189,6 @@ species; results/cooney/A3b_colours_contrasts.csv). Standard deviations of the
 logit-transformed species-level colour proportion. For rufous, red, green and blue a
 dagger marks credible contrasts reversed in a presence (Bernoulli) model. Intervals are
 likely too narrow because each species is repeated at every site where it was detected.
+
+Figure_7_A3b_colour_arrows (manuscript Figure 6; scripts/cooney/fig_colour_arrows.R)
+Specific colours of bird assemblages in each land-use type relative to primary vegetation. Arrows show the difference in the proportion of the male plumage in each colour class between assemblages in each land-use type and those in primary vegetation, within each biome, from assemblage-level models fitted once per colour (23,407 records of 1,254 species). Upward arrows indicate more of the colour than in primary vegetation and downward arrows less; arrow length is proportional to the square root of the difference, in standard deviations of the logit-transformed colour proportion (key at bottom). Full colour and asterisks mark differences whose 95% credible interval excludes zero; daggers mark credible differences whose direction was reversed in a model of the presence of the colour, and which are therefore not robust. Design after Delhey et al. (2023b, Fig. 4).

@@ -215,14 +215,24 @@ try_fig({
   panel_row <- function(rsp, tags, show_x) {
     col  <- resp_pal[[rsp]]
     logy <- rsp == "Male colourfulness"
-    ylab <- paste0(rsp, if (logy) " (log scale)" else "")
+    ylab <- paste0(rsp, if (logy) " (log scale)" else " (mean, 95% CI)")
 
-    # Raw panel first, land use and biome as the two factors, boxplots
-    # so the 15 cells stay legible and comparable by quartile.
+    # Raw panel first, land use and biome as the two factors. Boxplots for
+    # colourfulness; for the plate-scored dichromatism, which is zero for
+    # most species, quartiles collapse, so show the mean and its 95% CI.
     pa <- ggplot(filter(raw, response == rsp),
-                 aes(Predominant_simple, value, fill = Biome4)) +
+                 aes(Predominant_simple, value, fill = Biome4))
+    pa <- if (logy) pa +
       geom_boxplot(outlier.shape = NA, linewidth = 0.28, colour = "grey25",
-                   position = position_dodge(width = 0.8), width = 0.72) +
+                   position = position_dodge(width = 0.8), width = 0.72)
+    else pa +
+      stat_summary(fun.data = function(z) {
+                     m <- mean(z); se <- sd(z) / sqrt(length(z))
+                     data.frame(y = m, ymin = m - 1.96 * se, ymax = m + 1.96 * se)
+                   },
+                   geom = "pointrange", shape = 21, colour = "grey25", size = 0.35,
+                   linewidth = 0.4, stroke = 0.3, position = position_dodge(width = 0.7))
+    pa <- pa +
       scale_fill_manual(values = biome_pal, labels = biome_display, name = "Biome") +
       scale_x_discrete(labels = lu_short) +
       labs(x = if (show_x) "Land use" else NULL, y = ylab,
@@ -236,7 +246,7 @@ try_fig({
                         legend.margin = margin(0, 0, 0, 0))
     pa <- if (logy) pa + scale_y_continuous(trans = "log10") +
                       coord_cartesian(ylim = ylim_mal)
-          else pa + coord_cartesian(ylim = ylim_dich)
+          else pa
 
     pb <- forest_panel(filter(a1b, response == rsp), col,
                        paste0("(", tags[2], ") Contrasts"),
@@ -397,7 +407,8 @@ try_fig({
                  colour = "grey15", stroke = 0.3) +
       facet_wrap(as.formula(paste("~", facet_by)), nrow = 1, scales = "free_x",
                  labeller = labeller(.default = function(x) str_wrap(x, 9))) +
-      labs(x = paste0(rsp, " (LociUVS)"), y = "Abundance change",
+      labs(x = paste0(rsp, if (rsp == "Male colourfulness") " (LociUVS)" else " (plate score)"),
+           y = "Abundance change",
            title = paste0("(", tag, ") ", title)) +
       raw_theme +
       theme(strip.text = element_text(size = 6.6),
